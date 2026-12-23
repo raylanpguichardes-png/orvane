@@ -1,0 +1,7 @@
+Intermediate/
+Saved/
+DerivedDataCache/
+Binaries/
+__pycache__/
+*.zip
+.env*

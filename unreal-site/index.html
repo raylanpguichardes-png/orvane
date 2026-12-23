@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orvane na Unreal Engine</title>
+<meta name="description" content="A versão de Orvane feita na Unreal Engine: história em imagens, luta, escolhas e controles.">
+<meta property="og:title" content="Orvane na Unreal Engine"><meta property="og:image" content="img/acordou.webp">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--areia:#f1e8d5;--areia2:#e4d7bc;--tinta:#1d1a2b;--serra:#3a4675;--pano:#b93f26;--t:"Yatra One",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--areia);color:var(--tinta);font:400 19px/1.5 "Alegreya Sans",system-ui,sans-serif}
+a{color:inherit}h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+.hero{position:relative;background:var(--tinta);color:#fff9ec}.hero img{display:block;width:100%;height:min(78vh,760px);object-fit:cover;object-position:50% 30%}
+.hero .w{padding-top:30px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:22px 48px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(3.2rem,9vw,6.4rem)}.hero p{max-width:34em;margin:0;font-size:1.15rem}
+.bt{display:inline-block;padding:12px 22px;border:2px solid currentColor;border-radius:14px 18px 13px 19px;text-decoration:none;font-weight:700;background:none;color:inherit;font-size:1rem;font-family:inherit;cursor:pointer}.bt.c{background:var(--pano);border-color:var(--pano);color:#fff9ec}.bt:hover{transform:translateY(-1px)}.bt:focus-visible,button:focus-visible{outline:3px solid var(--serra);outline-offset:3px}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.aviso{background:var(--areia2);border-bottom:2px solid var(--tinta)}.aviso p{margin:0;padding:14px 0;max-width:70ch}
+section{padding:76px 0 0}section:last-of-type{padding-bottom:84px}h2{font-size:clamp(2rem,4.6vw,3.1rem);margin-bottom:12px}.sub{max-width:60ch;margin:0 0 26px}
+.tela{border:3px solid var(--tinta);border-radius:16px 20px 15px 22px;overflow:hidden;background:var(--tinta);position:relative}.tela img{display:block;width:100%;aspect-ratio:20/9;object-fit:cover;object-position:50% 20%}
+.leg{background:var(--tinta);color:#fff9ec;padding:16px 20px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:92px}.leg p{margin:0;flex:1 1 320px}.leg b{font-family:var(--t);font-weight:400;font-size:1.3rem;display:block}.leg .bt{padding:9px 18px}.leg .bt[disabled]{opacity:.35;cursor:default;transform:none}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px}figure{margin:0}figure img{display:block;width:100%;border:3px solid var(--tinta);border-radius:14px 19px 15px 20px}figcaption{padding-top:10px}figcaption b{font-family:var(--t);font-weight:400;font-size:1.35rem;display:block}
+.serra{background:var(--serra);color:#fff9ec;margin-top:76px;padding:70px 0}.serra figure img{border-color:#12162a}
+table{border-collapse:collapse;width:100%;max-width:680px}td{padding:9px 14px 9px 0;border-bottom:1.5px solid var(--areia2)}td:first-child{font-weight:700;width:36%}
+footer{background:var(--tinta);color:#e9dfca;padding:34px 0}footer .w{display:flex;gap:14px 34px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><img src="img/acordou.webp" alt="Zuri sentada numa pedra, com as luas atrás, diz: Finalmente acordou, hein?">
+<div class="w"><div><h1>Orvane</h1><p>Você acorda no corpo de Davor, caçador de um mundo de areia branca. A língua você entende. O resto, não.</p></div>
+<div class="ac"><a class="bt c" href="#historia">Ver a história</a><a class="bt" href="https://orvane-navegador.vercel.app">Jogar no navegador</a></div></div></header>
+<div class="aviso"><div class="w"><p><b>Esta é a versão da Unreal Engine 5.9.</b> Ela roda no Windows, e a Unreal não abre em navegador. Por isso, aqui você vê o jogo em imagens tiradas dele rodando. Para jogar agora, use a versão de navegador.</p></div></div>
+<main><section id="historia"><div class="w"><h2>A história, cena a cena</h2><p class="sub">Na hora da pergunta, escolha uma resposta: ela muda o jeito da Zuri com você.</p>
+<div class="tela"><img id="im" src="img/abertura.webp" alt=""><div class="leg"><p aria-live="polite"><b id="tt"></b><span id="tx"></span></p><div class="ac" id="bs"></div></div></div></div></section>
+<div class="serra"><div class="w"><h2>Cercado, você reage</h2><p class="sub">São dez Soterrados. Os seis primeiros brotam da areia já em volta do grupo.</p><div class="duo">
+<figure><img loading="lazy" src="img/reacao.webp" alt="Inimigo levanta a clava enquanto aparece a tecla E"><figcaption><b>O tempo desacelera</b>Quando um deles avança, você tem até 5 segundos para apertar E e contra-atacar. O prazo encurta conforme a luta segue.</figcaption></figure>
+<figure><img loading="lazy" src="img/agarrao.webp" alt="Davor agarrado, com a tecla R na tela"><figcaption><b>Se falhar, ele agarra</b>Aperte a tecla pedida até se soltar. Ela muda no meio da disputa.</figcaption></figure>
+<figure><img loading="lazy" src="img/golpe.webp" alt="Faíscas num golpe, contador com 20 golpes"><figcaption><b>Golpes em sequência</b>Combo de três golpes, golpe forte e esquiva para qualquer lado.</figcaption></figure>
+<figure><img loading="lazy" src="img/prancha.webp" alt="Davor e Zuri descem a duna de prancha"><figcaption><b>Prancha solta nas dunas</b>A descida acelera, a subida pede impulso, e a direção é livre.</figcaption></figure></div></div></div>
+<section><div class="w"><h2>Controles</h2><table>
+<tr><td>WASD e mouse</td><td>andar e olhar</td></tr><tr><td>Q</td><td>subir ou descer da prancha</td></tr><tr><td>Shift</td><td>correr, ou gastar impulso na prancha</td></tr><tr><td>Espaço</td><td>pular, ou esquivar na luta</td></tr><tr><td>Clique</td><td>golpe (o direito é o golpe forte)</td></tr><tr><td>E</td><td>contra-atacar</td></tr><tr><td>F</td><td>olhar de perto</td></tr><tr><td>1 e 2</td><td>responder nas escolhas</td></tr><tr><td>Segurar Enter</td><td>acelerar a cena</td></tr></table></div></section></main>
+<footer><div class="w"><span>Orvane, um projeto de Raylan.</span><a href="https://orvane-navegador.vercel.app">Versão de navegador</a><a href="https://github.com/raylanpguichardes-png/orvane">Arquivos no GitHub</a><a href="orvane.pdf">Dossiê em PDF</a></div></footer>
+<script>
+const C=[['abertura','Cemitério de Pedras','Areia branca até onde a vista alcança. E alguém caído no meio dela.'],['caido','Um corpo que não é seu','Você é outra pessoa, de outra realidade, dentro de Davor.'],['acordou','“Finalmente acordou, hein?”','Zuri lidera o grupo. Você nunca ouviu essa língua, mas entende cada palavra.'],['escolha','O que você responde?','','?'],
+[{s:'cansaco',c:'carinhosa'},{s:'“Cansaço. Aham.”',c:'“Fica do meu lado.”'},{s:'Ela não acredita, e passa a te provocar a viagem inteira.',c:'Ela te acalma e promete ir junto na prancha.'}],
+[{s:'prancha',c:'dunas'},{s:'“Já vi pedra com mais jogo de cintura.”',c:'“Tá sentindo? A areia canta.”'},{s:'Aprender a pranchar vira motivo de piada.',c:'Aprender a pranchar vira um passeio, com histórias do lugar.'}],
+['embos','“Tem calor debaixo da areia”','O grupo para. Está quieto demais.'],['cerco','Emboscada','Os Soterrados cercam os quatro caçadores.'],['timo','“Davor...? É você mesmo.”','O último inimigo no chão conhece o dono desse corpo. O nome dele é Timo.'],['timo2','Poupar ou finalizar','A decisão é do jogador. O final em aberto leva a Cimalta, a cidade no alto do planalto.']];
+let i=0,z='s';const $=q=>document.getElementById(q),v=x=>typeof x==='object'?x[z]:x;
+function b(t,f,c,d){const e=document.createElement('button');e.className='bt'+(c?' c':'');e.textContent=t;e.disabled=!!d;e.onclick=f;$('bs').append(e)}
+function m(){const c=C[i];$('im').src='img/'+v(c[0])+'.webp';$('im').alt=v(c[1]);$('tt').textContent=v(c[1]);$('tx').textContent=v(c[2]);$('bs').replaceChildren();
+if(c[3]){b('Está tudo bem',()=>{z='s';i++;m()},1);b('Não lembro de nada',()=>{z='c';i++;m()},1)}else{b('Voltar',()=>{i--;m()},0,!i);i<C.length-1?b('Continuar',()=>{i++;m()},1):b('Ver de novo',()=>{i=0;m()},1)}}m();
+</script></body></html>
